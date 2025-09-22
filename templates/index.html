@@ -6,27 +6,35 @@
     <title>Coffee Sales Prediction</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gradient-to-r from-purple-300 via-pink-200 to-yellow-200 min-h-screen flex items-center justify-center p-4">
+<body class="bg-gradient-to-r from-purple-300 via-pink-200 to-yellow-200 min-h-screen flex flex-col items-center justify-center p-4">
     
-    <div class="backdrop-blur-lg bg-white/30 rounded-2xl shadow-xl p-8 max-w-md w-full">
+    <!-- Glass Form -->
+    <div class="backdrop-blur-lg bg-white/30 rounded-2xl shadow-xl p-8 max-w-md w-full mb-6">
         <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Coffee Sales Prediction</h2>
         
         <form method="POST" action="/predict" class="space-y-4">
+            <!-- Hour of Day -->
             <div>
                 <label class="block text-gray-700 font-medium mb-1">Hour of Day:</label>
-                <input type="number" name="hour_of_day" required class="w-full p-2 rounded-lg bg-white/50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                <input type="number" name="hour_of_day" required
+                       class="w-full p-2 rounded-lg bg-white/50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
             </div>
             
+            <!-- Weekday Sort -->
             <div>
                 <label class="block text-gray-700 font-medium mb-1">Weekday Sort:</label>
-                <input type="number" name="Weekdaysort" required class="w-full p-2 rounded-lg bg-white/50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                <input type="number" name="Weekdaysort" required
+                       class="w-full p-2 rounded-lg bg-white/50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
             </div>
             
+            <!-- Month Sort -->
             <div>
                 <label class="block text-gray-700 font-medium mb-1">Month Sort:</label>
-                <input type="number" name="Monthsort" required class="w-full p-2 rounded-lg bg-white/50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                <input type="number" name="Monthsort" required
+                       class="w-full p-2 rounded-lg bg-white/50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
             </div>
             
+            <!-- Coffee Type -->
             <div>
                 <label class="block text-gray-700 font-medium mb-2">Coffee Type:</label>
                 <div class="grid grid-cols-2 gap-2">
@@ -40,6 +48,7 @@
                 </div>
             </div>
             
+            <!-- Time of Day -->
             <div>
                 <label class="block text-gray-700 font-medium mb-2">Time of Day:</label>
                 <div class="flex gap-4">
@@ -48,12 +57,31 @@
                 </div>
             </div>
             
-            <button type="submit" class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg transition duration-300">Predict</button>
+            <!-- Submit -->
+            <button type="submit"
+                    class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg transition duration-300">
+                Predict
+            </button>
         </form>
-        
-        {% if prediction_text %}
-            <h3 class="mt-6 text-center text-xl font-semibold text-gray-800">{{ prediction_text }}</h3>
+
+        <!-- {% if prediction_text %}
+            <!-- Currency Display -->
+            <!--<h3 class="mt-6 text-center text-xl font-semibold text-gray-800">
+                💵 Predicted Sales: ₹ {{ prediction_text }} /-
+            </h3> -->
+            <!-- If you prefer USD -->
+            <h3 class="mt-6 text-center text-xl font-semibold text-gray-800">
+                💵 Predicted Sales: $ {{ prediction_text }}
+            </h3> 
         {% endif %}
+    </div>
+
+    <!-- Colab Link -->
+    <div class="text-center">
+        <a href="https://colab.research.google.com/drive/1gvTm3cStvHVFHvE9fVrxYP78cGnyscFt?usp=sharing"
+           class="inline-block bg-white/40 backdrop-blur-md text-purple-700 font-semibold px-4 py-2 rounded-xl shadow-md hover:bg-white/60 transition duration-300">
+           🔗 Open Colab Notebook
+        </a>
     </div>
 
 </body>
