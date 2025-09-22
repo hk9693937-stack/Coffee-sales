@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffee Sales Prediction</title>
+</head>
+<body>
+    <h2>Coffee Sales Prediction</h2>
+    <form method="POST" action="/predict">
+        <label>Hour of Day:</label>
+        <input type="number" name="hour_of_day" required><br><br>
+        
+        <label>Weekday Sort:</label>
+        <input type="number" name="Weekdaysort" required><br><br>
+        
+        <label>Month Sort:</label>
+        <input type="number" name="Monthsort" required><br><br>
+        
+        <label>Coffee Type:</label><br>
+        <input type="checkbox" name="coffee_name_Americano with Milk"> Americano with Milk<br>
+        <input type="checkbox" name="coffee_name_Cappuccino"> Cappuccino<br>
+        <input type="checkbox" name="coffee_name_Cocoa"> Cocoa<br>
+        <input type="checkbox" name="coffee_name_Cortado"> Cortado<br>
+        <input type="checkbox" name="coffee_name_Espresso"> Espresso<br>
+        <input type="checkbox" name="coffee_name_Hot Chocolate"> Hot Chocolate<br>
+        <input type="checkbox" name="coffee_name_Latte"> Latte<br><br>
+        
+        <label>Time of Day:</label><br>
+        <input type="checkbox" name="Time_of_Day_Morning"> Morning<br>
+        <input type="checkbox" name="Time_of_Day_Night"> Night<br><br>
+        
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction_text %}
+        <h3>{{ prediction_text }}</h3>
+    {% endif %}
+</body>
+</html>
