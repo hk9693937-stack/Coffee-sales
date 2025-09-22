@@ -21,19 +21,20 @@ def predict():
         # Get data from form
         if request.form:
             data = {
-                'hour_of_day': int(request.form['hour_of_day']),
-                'Weekdaysort': int(request.form['Weekdaysort']),
-                'Monthsort': int(request.form['Monthsort']),
-                'coffee_name_Americano with Milk': int(request.form.get('coffee_name_Americano with Milk', 0)),
-                'coffee_name_Cappuccino': int(request.form.get('coffee_name_Cappuccino', 0)),
-                'coffee_name_Cocoa': int(request.form.get('coffee_name_Cocoa', 0)),
-                'coffee_name_Cortado': int(request.form.get('coffee_name_Cortado', 0)),
-                'coffee_name_Espresso': int(request.form.get('coffee_name_Espresso', 0)),
-                'coffee_name_Hot Chocolate': int(request.form.get('coffee_name_Hot Chocolate', 0)),
-                'coffee_name_Latte': int(request.form.get('coffee_name_Latte', 0)),
-                'Time_of_Day_Morning': int(request.form.get('Time_of_Day_Morning', 0)),
-                'Time_of_Day_Night': int(request.form.get('Time_of_Day_Night', 0))
-            }
+    'hour_of_day': int(request.form['hour_of_day']),
+    'Weekdaysort': int(request.form['Weekdaysort']),
+    'Monthsort': int(request.form['Monthsort']),
+    'coffee_name_Americano with Milk': 1 if request.form.get('coffee_name_Americano with Milk') == 'on' else 0,
+    'coffee_name_Cappuccino': 1 if request.form.get('coffee_name_Cappuccino') == 'on' else 0,
+    'coffee_name_Cocoa': 1 if request.form.get('coffee_name_Cocoa') == 'on' else 0,
+    'coffee_name_Cortado': 1 if request.form.get('coffee_name_Cortado') == 'on' else 0,
+    'coffee_name_Espresso': 1 if request.form.get('coffee_name_Espresso') == 'on' else 0,
+    'coffee_name_Hot Chocolate': 1 if request.form.get('coffee_name_Hot Chocolate') == 'on' else 0,
+    'coffee_name_Latte': 1 if request.form.get('coffee_name_Latte') == 'on' else 0,
+    'Time_of_Day_Morning': 1 if request.form.get('Time_of_Day_Morning') == 'on' else 0,
+    'Time_of_Day_Night': 1 if request.form.get('Time_of_Day_Night') == 'on' else 0
+}
+
         # Or JSON input
         elif request.json:
             data = request.json
