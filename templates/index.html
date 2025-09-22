@@ -1,38 +1,60 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coffee Sales Prediction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <h2>Coffee Sales Prediction</h2>
-    <form method="POST" action="/predict">
-        <label>Hour of Day:</label>
-        <input type="number" name="hour_of_day" required><br><br>
+<body class="bg-gradient-to-r from-purple-300 via-pink-200 to-yellow-200 min-h-screen flex items-center justify-center p-4">
+    
+    <div class="backdrop-blur-lg bg-white/30 rounded-2xl shadow-xl p-8 max-w-md w-full">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Coffee Sales Prediction</h2>
         
-        <label>Weekday Sort:</label>
-        <input type="number" name="Weekdaysort" required><br><br>
+        <form method="POST" action="/predict" class="space-y-4">
+            <div>
+                <label class="block text-gray-700 font-medium mb-1">Hour of Day:</label>
+                <input type="number" name="hour_of_day" required class="w-full p-2 rounded-lg bg-white/50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 font-medium mb-1">Weekday Sort:</label>
+                <input type="number" name="Weekdaysort" required class="w-full p-2 rounded-lg bg-white/50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 font-medium mb-1">Month Sort:</label>
+                <input type="number" name="Monthsort" required class="w-full p-2 rounded-lg bg-white/50 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 font-medium mb-2">Coffee Type:</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="flex items-center"><input type="checkbox" name="coffee_name_Americano with Milk" class="mr-2"> Americano with Milk</label>
+                    <label class="flex items-center"><input type="checkbox" name="coffee_name_Cappuccino" class="mr-2"> Cappuccino</label>
+                    <label class="flex items-center"><input type="checkbox" name="coffee_name_Cocoa" class="mr-2"> Cocoa</label>
+                    <label class="flex items-center"><input type="checkbox" name="coffee_name_Cortado" class="mr-2"> Cortado</label>
+                    <label class="flex items-center"><input type="checkbox" name="coffee_name_Espresso" class="mr-2"> Espresso</label>
+                    <label class="flex items-center"><input type="checkbox" name="coffee_name_Hot Chocolate" class="mr-2"> Hot Chocolate</label>
+                    <label class="flex items-center"><input type="checkbox" name="coffee_name_Latte" class="mr-2"> Latte</label>
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 font-medium mb-2">Time of Day:</label>
+                <div class="flex gap-4">
+                    <label class="flex items-center"><input type="checkbox" name="Time_of_Day_Morning" class="mr-2"> Morning</label>
+                    <label class="flex items-center"><input type="checkbox" name="Time_of_Day_Night" class="mr-2"> Night</label>
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg transition duration-300">Predict</button>
+        </form>
         
-        <label>Month Sort:</label>
-        <input type="number" name="Monthsort" required><br><br>
-        
-        <label>Coffee Type:</label><br>
-        <input type="checkbox" name="coffee_name_Americano with Milk"> Americano with Milk<br>
-        <input type="checkbox" name="coffee_name_Cappuccino"> Cappuccino<br>
-        <input type="checkbox" name="coffee_name_Cocoa"> Cocoa<br>
-        <input type="checkbox" name="coffee_name_Cortado"> Cortado<br>
-        <input type="checkbox" name="coffee_name_Espresso"> Espresso<br>
-        <input type="checkbox" name="coffee_name_Hot Chocolate"> Hot Chocolate<br>
-        <input type="checkbox" name="coffee_name_Latte"> Latte<br><br>
-        
-        <label>Time of Day:</label><br>
-        <input type="checkbox" name="Time_of_Day_Morning"> Morning<br>
-        <input type="checkbox" name="Time_of_Day_Night"> Night<br><br>
-        
-        <input type="submit" value="Predict">
-    </form>
+        {% if prediction_text %}
+            <h3 class="mt-6 text-center text-xl font-semibold text-gray-800">{{ prediction_text }}</h3>
+        {% endif %}
+    </div>
 
-    {% if prediction_text %}
-        <h3>{{ prediction_text }}</h3>
-    {% endif %}
 </body>
 </html>
