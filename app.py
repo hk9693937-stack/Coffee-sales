@@ -6,8 +6,8 @@ import numpy as np
 app = Flask(__name__)
 
 # Load the trained model and scaler
-model = joblib.load('model.pkl')
-scaler = joblib.load('scalar.pkl')
+model = joblib.load('model (1).pkl')
+scaler = joblib.load('scalar (1).pkl')
 
 # Home route - simple form
 @app.route('/')
